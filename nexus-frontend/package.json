@@ -1,0 +1,30 @@
+{
+  "name": "nexus-frontend",
+  "version": "1.0.0",
+  "description": "接口自动化平台前端",
+  "scripts": {
+    "dev": "vite",
+    "build": "if [ -f \"index.html\" ]; then rm -rf node_modules package-lock.json && npm install && npx vite build --outDir /opt/dist; elif [ -d \"nexus-frontend\" ]; then cd nexus-frontend && rm -rf node_modules package-lock.json && npm install && npx vite build --outDir /opt/dist; else echo \"Error: index.html not found\" && exit 1; fi",
+    "preview": "vite preview",
+    "start:backend": "cd ../nexus-backend && npm start",
+    "docker:build": "docker build -t nexus-frontend:latest .",
+    "docker:build:no-cache": "docker build --no-cache -t nexus-frontend:latest .",
+    "docker:run": "docker run -d --name nexus-frontend -p 80:80 nexus-frontend:latest",
+    "docker:stop": "docker stop nexus-frontend",
+    "docker:rm": "docker rm nexus-frontend",
+    "docker:logs": "docker logs -f nexus-frontend"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.0",
+    "pinia": "^2.1.0",
+    "axios": "^1.6.0",
+    "element-plus": "^2.4.0",
+    "echarts": "^5.4.0",
+    "dayjs": "^1.11.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.5.0",
+    "vite": "^5.0.0"
+  }
+}

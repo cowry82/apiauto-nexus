@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  nexus-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=10.15.145.218
+      - DB_PORT=3306
+      - DB_USER=bittap_apiauto
+      - DB_PASSWORD=X0rJS4xGqWEftDQKlJouG87A
+      - DB_NAME=bittap_apiauto
+      - BUSINESS_DB_HOST=mysql-futures.test-bit.net
+      - BUSINESS_DB_PORT=3306
+      - BUSINESS_DB_USER=admin
+      - BUSINESS_DB_PASSWORD=2MDu0nFuoPCz2ajxARe67fYT
+      - BUSINESS_DB_NAME=futures_trade
+      - LOG_LEVEL=ERROR
+      - LOG_CONSOLE=true
+      - LOG_FILE=true
+      - LOG_DIR=/app/logs
+      - LOG_MAX_FILES=30
+      - REPORT_URL=http://bittap-apiauto.test-bit.net/test-reports
+    volumes:
+      - ./logs:/app/logs
+      - ./config/.env:/app/config/.env:ro
+      - ./ecosystem.config.js:/app/ecosystem.config.js:ro
+    networks:
+      - nexus-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  nexus-network:
+    driver: bridge
